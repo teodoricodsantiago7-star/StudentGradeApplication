@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -16,8 +17,7 @@ namespace StudentGradeApplication
         {
             InitializeComponent();
         }
-
-        private void generateAveBT_Click(object sender, EventArgs e)
+        private void generateAveButton_Click(object sender, EventArgs e)
         {
             string name = nameTB.Text;
             double englishGrade = Convert.ToDouble(englishGradeTB.Text);
@@ -27,11 +27,17 @@ namespace StudentGradeApplication
             double historyGrade = Convert.ToDouble(historyGradeTB.Text);
             double averageGrade = (englishGrade + mathGrade + scienceGrade + filipinoGrade + historyGrade) / 5;
 
-            if (averageGrade >= 97.50)
+            if (averageGrade >= 75.00)
             {
                 outputAverage.Visible = true;
                 outputAverage.Text = "The student passed.\nThe general average of " + name + " is " + averageGrade;
             }
+            else
+            {
+                outputAverage.Visible = true;
+                outputAverage.Text = "The student failed.\nThe general average of " + name + " is " + averageGrade;
+            }
         }
     }
 }
+
